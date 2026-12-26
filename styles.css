@@ -1,0 +1,118 @@
+/* Custom Variables & Base Styling */
+:root {
+  --emerald: #10B981;
+  --slate-bg: #0B1120;
+  --surface: #111827;
+  --border-dark: #1F2937;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Smooth Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.6);
+}
+
+/* Nav Button Active State */
+.nav-btn {
+  color: #64748B;
+  transition: all 0.15s ease;
+}
+.dark .nav-btn {
+  color: #94A3B8;
+}
+.nav-btn:hover {
+  background-color: rgba(16, 185, 129, 0.08);
+  color: #10B981;
+}
+.nav-btn.active {
+  background-color: rgba(16, 185, 129, 0.14);
+  color: #10B981;
+  font-weight: 600;
+}
+
+/* Timeline Connectors */
+.timeline-list {
+  position: relative;
+}
+.stop-card {
+  transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+.stop-card.highlighted {
+  border-color: #10B981 !important;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+}
+.sortable-ghost {
+  opacity: 0.4;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+/* Custom Numbered Map Markers */
+.custom-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s ease;
+}
+.custom-marker:hover {
+  transform: scale(1.18);
+}
+
+/* Dark Mode Leaflet Tiles Filter */
+.dark .leaflet-tile-pane {
+  filter: brightness(0.88) contrast(1.05) saturate(0.85);
+}
+.leaflet-container {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Print / PDF Export Styles */
+@media print {
+  body, html {
+    overflow: visible !important;
+    height: auto !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  #center-workspace {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  .stop-card {
+    break-inside: avoid;
+    border: 1px solid #cbd5e1 !important;
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+  }
+}
